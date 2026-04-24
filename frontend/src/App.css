@@ -1,0 +1,398 @@
+* {
+  box-sizing: border-box; /* I stop padding from breaking layouts. */
+}
+
+body {
+  margin: 0; /* I remove browser default spacing. */
+  font-family: Arial, Helvetica, sans-serif; /* I keep the font clean and readable. */
+}
+
+button,
+input,
+select {
+  font: inherit; /* Form controls match the app font. */
+}
+
+button:focus,
+input:focus,
+select:focus {
+  outline: 4px solid var(--focus); /* Keyboard users can see exactly where they are. */
+  outline-offset: 3px; /* The outline gets breathing room. */
+}
+
+.app {
+  --text: #071b45; /* Deep blue text. */
+  --panel: #ffffff; /* White panels. */
+  --soft: #edf4ff; /* Soft inner card colour. */
+  --border: #c7d8ff; /* Light blue border. */
+  --primary: #0057b8; /* FA-style blue. */
+  --secondary: #7a1fa2; /* Purple accent. */
+  --danger: #ff0033; /* Red accent. */
+  --warning: #ffcc00; /* Yellow focus/warning. */
+  --focus: #ffcc00; /* Focus colour. */
+  --shadow: rgba(0, 43, 127, 0.16); /* Soft shadow. */
+  min-height: 100vh; /* Full screen app. */
+  padding: 22px; /* Outer spacing. */
+  background: radial-gradient(circle at top left, rgba(0, 87, 184, 0.28), transparent 28%), linear-gradient(135deg, #f9fbff, #e7efff); /* Energetic FA-style background. */
+  color: var(--text); /* Theme text colour. */
+}
+
+.theme-contrast {
+  --text: #000000; /* High contrast black text. */
+  --panel: #ffffff; /* White panel. */
+  --soft: #ffffff; /* White inner cards. */
+  --border: #000000; /* Strong black border. */
+  --primary: #000000; /* Black buttons. */
+  --secondary: #000000; /* Black secondary. */
+  --danger: #000000; /* Meaning comes from text too, not colour only. */
+  --warning: #ffd400; /* Yellow focus support. */
+  --focus: #005fcc; /* Blue focus ring. */
+  --shadow: transparent; /* No shadows in high contrast. */
+  background: #ffffff; /* Plain white background. */
+}
+
+.theme-lowlight {
+  --text: #f8fafc; /* Soft white text. */
+  --panel: #111827; /* Dark panel. */
+  --soft: #1f2937; /* Soft dark inner card. */
+  --border: #94a3b8; /* Muted border. */
+  --primary: #60a5fa; /* Soft blue. */
+  --secondary: #c084fc; /* Soft purple. */
+  --danger: #fb7185; /* Soft red. */
+  --warning: #fde68a; /* Warm yellow. */
+  --focus: #fde68a; /* Low-light focus. */
+  --shadow: rgba(0, 0, 0, 0.38); /* Dark shadow. */
+  background: #0b1220; /* Low-light background. */
+}
+
+.top-bar {
+  display: grid; /* Header uses grid. */
+  grid-template-columns: 1fr auto; /* Brand left, controls right. */
+  gap: 18px; /* Space between sections. */
+  align-items: center; /* Vertical alignment. */
+  padding: 22px; /* Header padding. */
+  border-radius: 28px; /* Rounded header. */
+  border: 3px solid var(--border); /* Visible boundary. */
+  background: linear-gradient(135deg, #002b7f, #0057b8 55%, #7a1fa2); /* Strong FA energy. */
+  color: white; /* Header text in standard mode. */
+  box-shadow: 0 18px 45px var(--shadow); /* Premium depth. */
+}
+
+.theme-contrast .top-bar,
+.theme-lowlight .top-bar {
+  background: var(--panel); /* Accessible themes use simpler header. */
+  color: var(--text); /* Theme text. */
+}
+
+.mini-label {
+  margin: 0 0 8px; /* Space under label. */
+  color: var(--warning); /* Yellow brand accent. */
+  font-weight: 900; /* Strong label. */
+  letter-spacing: 0.08em; /* Premium label spacing. */
+  text-transform: uppercase; /* Label styling. */
+}
+
+h1 {
+  margin: 0; /* No default margin. */
+  font-size: clamp(2rem, 4vw, 4rem); /* Responsive heading. */
+  line-height: 1; /* Strong compact title. */
+}
+
+h2,
+h3 {
+  color: var(--text); /* Headings follow theme. */
+  margin-top: 0; /* Clean card spacing. */
+}
+
+.mode-tabs {
+  display: flex; /* Tabs sit in a row. */
+  flex-wrap: wrap; /* They wrap on smaller screens. */
+  gap: 10px; /* Space between tabs. */
+  justify-content: flex-end; /* Align right on desktop. */
+}
+
+.tab,
+.theme-select,
+.small-button {
+  min-height: 48px; /* Good touch size. */
+  padding: 12px 16px; /* Comfortable spacing. */
+  border-radius: 999px; /* Pill shape. */
+  border: 3px solid rgba(255, 255, 255, 0.5); /* Header control border. */
+  background: rgba(255, 255, 255, 0.15); /* Glassy header control. */
+  color: white; /* Standard header text. */
+  font-weight: 900; /* Strong readable text. */
+  cursor: pointer; /* Click cue. */
+}
+
+.theme-contrast .tab,
+.theme-contrast .theme-select,
+.theme-contrast .small-button,
+.theme-lowlight .tab,
+.theme-lowlight .theme-select,
+.theme-lowlight .small-button {
+  background: var(--panel); /* Solid controls in accessible themes. */
+  color: var(--text); /* Theme text. */
+  border-color: var(--border); /* Theme border. */
+}
+
+.tab.active {
+  background: var(--danger); /* Active tab stands out. */
+  border-color: var(--danger); /* Active border matches. */
+  color: white; /* Active text. */
+}
+
+.notice {
+  display: flex; /* Message and lock state align. */
+  justify-content: space-between; /* Space between text and button. */
+  align-items: center; /* Vertical alignment. */
+  gap: 12px; /* Gap between items. */
+  margin: 16px 0; /* Space around notice. */
+  padding: 16px 18px; /* Notice padding. */
+  border-radius: 20px; /* Rounded notice. */
+  background: var(--panel); /* Theme panel. */
+  border: 3px solid var(--primary); /* Strong border. */
+  color: var(--text); /* Theme text. */
+  font-weight: 900; /* Important feedback. */
+}
+
+.login-status {
+  padding: 8px 12px; /* Badge padding. */
+  border-radius: 999px; /* Badge shape. */
+  background: var(--soft); /* Soft badge background. */
+  border: 2px solid var(--border); /* Badge border. */
+}
+
+.login-strip {
+  margin-bottom: 16px; /* Space below login strip. */
+}
+
+.login-card {
+  display: grid; /* Login form grid. */
+  grid-template-columns: 1fr 1fr auto; /* Email password button. */
+  gap: 12px; /* Form gap. */
+  background: var(--panel); /* Panel background. */
+  border: 3px solid var(--border); /* Border. */
+  border-radius: 22px; /* Rounded login card. */
+  padding: 14px; /* Padding. */
+}
+
+label {
+  display: grid; /* Labels stack. */
+  gap: 7px; /* Gap to input. */
+  font-weight: 900; /* Clear labels. */
+  color: var(--text); /* Theme text. */
+}
+
+input,
+select {
+  width: 100%; /* Fill width. */
+  min-height: 52px; /* Touch-friendly. */
+  padding: 12px 14px; /* Input spacing. */
+  border-radius: 16px; /* Rounded fields. */
+  border: 3px solid var(--border); /* Strong border. */
+  background: var(--panel); /* Theme background. */
+  color: var(--text); /* Theme text. */
+  font-weight: 800; /* Readable input text. */
+}
+
+button {
+  min-height: 54px; /* Finger-friendly button. */
+  padding: 13px 18px; /* Button spacing. */
+  border: 3px solid transparent; /* Stable sizing. */
+  border-radius: 18px; /* Rounded style. */
+  background: var(--primary); /* Primary action. */
+  color: white; /* Default button text. */
+  font-weight: 950; /* Strong text. */
+  cursor: pointer; /* Click cue. */
+  box-shadow: 0 8px 18px var(--shadow); /* Button depth. */
+}
+
+.theme-contrast button {
+  background: #000000; /* High contrast button. */
+  color: #ffffff; /* White text. */
+  border-color: #000000; /* Strong border. */
+  box-shadow: none; /* No shadow. */
+}
+
+.theme-lowlight button {
+  color: #0b1220; /* Dark text on soft buttons. */
+}
+
+.screen-grid {
+  display: grid; /* Screen layout grid. */
+  gap: 16px; /* Panel spacing. */
+}
+
+.kiosk-grid {
+  grid-template-columns: 1.35fr 0.85fr; /* Kiosk action area bigger. */
+}
+
+.staff-grid,
+.admin-grid {
+  grid-template-columns: 1fr 1fr; /* Two columns for dashboards. */
+}
+
+.admin-grid {
+  align-items: start; /* Cards start at top. */
+}
+
+.panel {
+  background: var(--panel); /* Theme panel. */
+  border: 3px solid var(--border); /* Clear panel boundary. */
+  border-radius: 26px; /* Rounded cards. */
+  padding: 20px; /* Panel padding. */
+  box-shadow: 0 12px 32px var(--shadow); /* Card depth. */
+}
+
+.section-note {
+  font-weight: 800; /* Readable note. */
+}
+
+.method-grid {
+  display: grid; /* Methods grid. */
+  grid-template-columns: repeat(3, 1fr); /* Three methods. */
+  gap: 14px; /* Gap between methods. */
+}
+
+.method-card {
+  display: grid; /* Card stacks content. */
+  gap: 12px; /* Card spacing. */
+  min-height: 235px; /* Big kiosk card. */
+  padding: 18px; /* Card padding. */
+  border-radius: 24px; /* Rounded card. */
+  border: 3px solid var(--border); /* Card border. */
+  background: var(--soft); /* Soft background. */
+}
+
+.method-card h3 {
+  font-size: 1.8rem; /* Big method title. */
+  margin-bottom: 0; /* Tight title spacing. */
+}
+
+.nfc-card button {
+  background: var(--secondary); /* NFC purple. */
+}
+
+.face-card button {
+  background: var(--danger); /* Face red. */
+}
+
+.camera-panel video {
+  width: 100%; /* Full width video. */
+  min-height: 295px; /* Large preview. */
+  background: var(--text); /* Dark placeholder. */
+  border: 3px solid var(--primary); /* Camera border. */
+  border-radius: 22px; /* Rounded video. */
+}
+
+.row-actions,
+.panel-heading {
+  display: flex; /* Row layout. */
+  gap: 12px; /* Spacing. */
+  flex-wrap: wrap; /* Wrap on smaller screens. */
+  align-items: center; /* Align nicely. */
+  justify-content: space-between; /* Spread heading and button. */
+}
+
+.outline {
+  background: var(--panel); /* Outline background. */
+  color: var(--primary); /* Primary text. */
+  border-color: var(--primary); /* Primary border. */
+}
+
+.profile-card,
+.alert-card,
+.record-card,
+.audit-card,
+.consent-box {
+  display: grid; /* Inner card layout. */
+  gap: 8px; /* Inner spacing. */
+  padding: 14px; /* Inner padding. */
+  border-radius: 18px; /* Rounded inner cards. */
+  border: 3px solid var(--border); /* Inner border. */
+  background: var(--soft); /* Soft card background. */
+  margin-bottom: 12px; /* Space below card. */
+}
+
+.stat-row {
+  grid-column: 1 / -1; /* Stats span full width. */
+  display: grid; /* Stat grid. */
+  grid-template-columns: repeat(4, 1fr); /* Four stats. */
+  gap: 12px; /* Stat spacing. */
+}
+
+.stat-card {
+  background: var(--text); /* Contrast stat card. */
+  color: var(--panel); /* Reverse text. */
+  border-radius: 22px; /* Rounded stat. */
+  padding: 18px; /* Stat padding. */
+  border-bottom: 8px solid var(--warning); /* Yellow support stripe. */
+}
+
+.stat-card strong {
+  display: block; /* Number on own line. */
+  font-size: 2.2rem; /* Big number. */
+}
+
+.form-grid {
+  display: grid; /* Admin form grid. */
+  grid-template-columns: repeat(2, 1fr); /* Two columns. */
+  gap: 12px; /* Gap. */
+}
+
+.consent-box label {
+  display: flex; /* Checkbox row. */
+  align-items: center; /* Align checkbox with text. */
+  gap: 10px; /* Space after checkbox. */
+}
+
+.consent-box input {
+  width: 24px; /* Bigger checkbox. */
+  min-height: 24px; /* Bigger checkbox height. */
+}
+
+.record-list,
+.audit-list {
+  display: grid; /* Lists stack. */
+  gap: 12px; /* List gap. */
+  max-height: 620px; /* Scroll area height. */
+  overflow: auto; /* Scroll when needed. */
+}
+
+.audit-card.success {
+  border-left: 10px solid #16a34a; /* Success has text plus visual support. */
+}
+
+.audit-card.blocked {
+  border-left: 10px solid #f59e0b; /* Blocked has warning support. */
+}
+
+.audit-card.failed {
+  border-left: 10px solid #dc2626; /* Failed has danger support. */
+}
+
+.audit-card small,
+.record-card span {
+  font-weight: 800; /* Small details stay readable. */
+}
+
+.audit-panel {
+  grid-column: 1 / -1; /* Audit logs span full admin width. */
+}
+
+@media (max-width: 1050px) {
+  .top-bar,
+  .kiosk-grid,
+  .staff-grid,
+  .admin-grid,
+  .login-card,
+  .method-grid,
+  .form-grid,
+  .stat-row {
+    grid-template-columns: 1fr; /* Stack everything on smaller screens. */
+  }
+
+  .mode-tabs {
+    justify-content: flex-start; /* Tabs align left when wrapped. */
+  }
+}
