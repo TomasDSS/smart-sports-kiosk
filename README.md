@@ -24,7 +24,7 @@ Login Details
 Email: admin@test.com
 Password: Admin123!
 
-⚠️ Note
+ Note
 MongoDB must be running (local or Atlas)
 All data is demo/test data
 NFC and Face ID are simulated
